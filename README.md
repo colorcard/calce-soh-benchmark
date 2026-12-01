@@ -84,11 +84,13 @@ python scripts/verify_calce_qwen3_study.py
 ```bash
 python scripts/plot_calce_formal_comparison.py
 python scripts/analyze_calce_errors.py
-python scripts/benchmark_calce_latency.py
+python scripts/benchmark_calce_latency.py \
+  --model-dir /path/to/Qwen3-1.7B \
+  --output runs/calce_cost_anomalies_v1/latency.json
 python scripts/plot_calce_story.py
 ```
 
-完整比较图依赖已完成的 CPU 与 Qwen3 实验。延迟复测需保留外层适配器和 MLP 模型文件，并在具备所需硬件的环境中执行。原始工作簿用于复核具体循环；中文报告图可用 `plot_calce_report_cn.py` 另行生成。
+完整比较图依赖已完成的 CPU 与 Qwen3 实验。延迟复测需准备固定版本的本地 Qwen3 基座并替换示例模型路径，同时保留外层适配器和 MLP 模型文件，并在具备所需硬件的环境中执行。原始工作簿用于复核具体循环；中文报告图可用 `plot_calce_report_cn.py` 另行生成。
 
 ## 仓库结构
 
