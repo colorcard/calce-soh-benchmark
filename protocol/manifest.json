@@ -1,0 +1,69 @@
+{
+  "version": "calce_v1",
+  "frozen_at": "2026-11-22T16:21:32+08:00",
+  "dataset": "CALCE CS2_35–CS2_38",
+  "counts": {
+    "original_workbooks": 106,
+    "unique_workbooks": 104,
+    "deduplicated_cycles": 3937,
+    "valid_soh_labels": 3911,
+    "modeling_samples": 3794,
+    "modeling_samples_by_battery": {
+      "CS2_35": 852,
+      "CS2_36": 945,
+      "CS2_37": 1006,
+      "CS2_38": 991
+    }
+  },
+  "modeling_input": "features.csv",
+  "formal_protocol": "protocol.json",
+  "target": {
+    "column": "soh_pct",
+    "unit": "percent",
+    "definition": "100 × incremental discharge capacity / first validated discharge capacity of the same cell"
+  },
+  "reporting": {
+    "evaluation_unit": "held-out battery",
+    "metric_unit": "SOH percentage points",
+    "scores": [
+      "MAE",
+      "RMSE",
+      "signed bias (prediction − measurement)",
+      "MedAE",
+      "P95 absolute error (linear interpolation)",
+      "MaxAE with cycle ID"
+    ],
+    "scopes": [
+      "pooled out-of-fold predictions",
+      "each test battery",
+      "equal-weight battery mean for MAE, RMSE and signed bias"
+    ],
+    "nested_soh_thresholds_pct": [
+      80,
+      60,
+      40
+    ],
+    "disjoint_soh_bands_pct": [
+      "<40",
+      "[40, 60)",
+      "[60, 80)",
+      "≥80"
+    ],
+    "sample_counts_by_band": true
+  },
+  "snapshot_sources": {
+    "features.csv": "data/processed/calce/features.csv",
+    "cycles.csv": "data/processed/calce/cycles.csv",
+    "workbooks.csv": "data/processed/calce/workbooks.csv",
+    "anomalies.csv": "data/processed/calce/anomalies.csv",
+    "summary.json": "data/processed/calce/summary.json",
+    "protocol.json": "data/processed/calce/traditional_baseline/protocol.json"
+  },
+  "raw_archives": [
+    "data/raw/calce/CS2_35.zip",
+    "data/raw/calce/CS2_36.zip",
+    "data/raw/calce/CS2_37.zip",
+    "data/raw/calce/CS2_38.zip"
+  ],
+  "checksum_verification": "Run shasum -a 256 -c data/frozen/calce_v1/SHA256SUMS from the project root."
+}

@@ -1,0 +1,86 @@
+{
+  "model": {
+    "name": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bfloat16",
+    "attention": "sdpa"
+  },
+  "data": {
+    "snapshot": "data/frozen/calce_v1",
+    "sft": "data/sft/calce_v1/chat_sft_v1",
+    "feature_sets": [
+      "core3",
+      "all10"
+    ],
+    "max_sequence_length": {
+      "core3": 256,
+      "all10": 512
+    }
+  },
+  "pilot": {
+    "features": "all10",
+    "outer_test": "CS2_35",
+    "inner_validation": "CS2_36"
+  },
+  "training": {
+    "epochs": 5,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "gradient_checkpointing": false,
+    "warmup_ratio": 0.0,
+    "weight_decay": 0.0,
+    "seed": 42,
+    "logging_steps": 10,
+    "epoch_checkpoints": [
+      1,
+      3,
+      5
+    ],
+    "lr_scheduler_type": "constant_with_warmup",
+    "warmup_steps": 4,
+    "response_logits_only": true,
+    "compute_validation_loss": false,
+    "keep_optimizer_checkpoints_after_training": false
+  },
+  "generation": {
+    "batch_size": 24,
+    "max_new_tokens": 24
+  },
+  "output": "runs/calce_qwen3_formal_v1",
+  "candidates": [
+    {
+      "name": "lora_bf16_r16",
+      "method": "lora",
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.0,
+      "learning_rate": 0.0002,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    {
+      "name": "qlora_nf4_r16",
+      "method": "qlora",
+      "rank": 16,
+      "alpha": 32,
+      "dropout": 0.0,
+      "learning_rate": 0.0002,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    }
+  ]
+}

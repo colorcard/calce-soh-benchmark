@@ -1,0 +1,277 @@
+{
+  "features_csv_sha256": "18b8514cbdb5b15979879067f08a03a4c77e6b4fdcc63d1dd896a1b8f3eff3c6",
+  "target": "soh_pct",
+  "thresholds_pct": [
+    80,
+    60,
+    40
+  ],
+  "feature_sets": {
+    "core3": [
+      "cc_time_s",
+      "cv_time_s",
+      "cc_energy_wh"
+    ],
+    "all10": [
+      "cc_time_s",
+      "cv_time_s",
+      "cc_energy_wh",
+      "cc_charge_ah",
+      "cv_charge_ah",
+      "cv_energy_wh",
+      "cc_start_v",
+      "cc_voltage_rise_v",
+      "cc_mean_voltage_v",
+      "cv_charge_fraction"
+    ]
+  },
+  "candidate_grids": {
+    "linear_regression": [
+      {
+        "feature_set": "core3"
+      },
+      {
+        "feature_set": "all10"
+      }
+    ],
+    "random_forest": [
+      {
+        "feature_set": "core3",
+        "max_depth": 6,
+        "min_samples_leaf": 2
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": 6,
+        "min_samples_leaf": 8
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": null,
+        "min_samples_leaf": 8
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 6,
+        "min_samples_leaf": 2
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 6,
+        "min_samples_leaf": 8
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": null,
+        "min_samples_leaf": 8
+      }
+    ],
+    "xgboost": [
+      {
+        "feature_set": "core3",
+        "max_depth": 3,
+        "n_estimators": 150
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": 3,
+        "n_estimators": 300
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": 5,
+        "n_estimators": 150
+      },
+      {
+        "feature_set": "core3",
+        "max_depth": 5,
+        "n_estimators": 300
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 3,
+        "n_estimators": 150
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 3,
+        "n_estimators": 300
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 5,
+        "n_estimators": 150
+      },
+      {
+        "feature_set": "all10",
+        "max_depth": 5,
+        "n_estimators": 300
+      }
+    ]
+  },
+  "fixed_settings": {
+    "linear_regression": {
+      "standardize": true,
+      "fit_intercept": true
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "n_jobs": 1,
+      "random_state": 0
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 1.0,
+      "min_child_weight": 1,
+      "n_jobs": 1,
+      "random_state": 0
+    }
+  },
+  "selection": "Minimum equal-weight mean MAE across the three inner validation batteries. Exact ties use candidate order.",
+  "refit": "Rerun the selected pipeline on all three non-test batteries. Write scores only after all outer predictions are fixed.",
+  "prediction_clipping": false,
+  "fit_inputs": "Only the named charge-side features. Battery and cycle identifiers are metadata.",
+  "descriptive_audit": "The pooled distribution and correlation tables are descriptive only. The model search operates on the fixed grids and inner folds.",
+  "folds": [
+    {
+      "test": "CS2_35",
+      "refit_train": [
+        "CS2_36",
+        "CS2_37",
+        "CS2_38"
+      ],
+      "inner_folds": [
+        {
+          "validation": "CS2_36",
+          "train": [
+            "CS2_37",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_37",
+          "train": [
+            "CS2_36",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_38",
+          "train": [
+            "CS2_36",
+            "CS2_37"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "CS2_36",
+      "refit_train": [
+        "CS2_35",
+        "CS2_37",
+        "CS2_38"
+      ],
+      "inner_folds": [
+        {
+          "validation": "CS2_35",
+          "train": [
+            "CS2_37",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_37",
+          "train": [
+            "CS2_35",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_38",
+          "train": [
+            "CS2_35",
+            "CS2_37"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "CS2_37",
+      "refit_train": [
+        "CS2_35",
+        "CS2_36",
+        "CS2_38"
+      ],
+      "inner_folds": [
+        {
+          "validation": "CS2_35",
+          "train": [
+            "CS2_36",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_36",
+          "train": [
+            "CS2_35",
+            "CS2_38"
+          ]
+        },
+        {
+          "validation": "CS2_38",
+          "train": [
+            "CS2_35",
+            "CS2_36"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "CS2_38",
+      "refit_train": [
+        "CS2_35",
+        "CS2_36",
+        "CS2_37"
+      ],
+      "inner_folds": [
+        {
+          "validation": "CS2_35",
+          "train": [
+            "CS2_36",
+            "CS2_37"
+          ]
+        },
+        {
+          "validation": "CS2_36",
+          "train": [
+            "CS2_35",
+            "CS2_37"
+          ]
+        },
+        {
+          "validation": "CS2_37",
+          "train": [
+            "CS2_35",
+            "CS2_36"
+          ]
+        }
+      ]
+    }
+  ],
+  "suite": "traditional"
+}
